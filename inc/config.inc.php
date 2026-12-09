@@ -16,9 +16,9 @@ if ($blnLocal) {
     $strPassword = '2545498*T1m';
     error_reporting(E_ALL);
 } else {
-    $strHost = 'timunix3.cegep-ste-foy.qc.ca';
-    $strBD='26_rpni1_P2_lauralie';
-    $strUser = '26_rpni1_P2_lauralie';
+    $strHost = 'timunix3.csfoy.ca';
+    $strBD = '26_rpni1_P2_lauralie';
+    $strUser = '26_pwem_lauralie';
     $strPassword = '2545498*T1m';
     error_reporting(E_ALL & ~E_NOTICE);
 }
