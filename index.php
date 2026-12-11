@@ -16,13 +16,11 @@ $pdosResultat->closecursor();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Accueil</title>
-    <?php include($niveau . "inc/fragments/head_links.html") ?>
+    <?php include($niveau . "inc/fragments/navigation.html") ?>
 </head>
 
 <body>
-    <?php include($niveau . "inc/fragments/navigation.html") ?>
     <h1>Accueil</h1>
-    <?php include($niveau . "inc/fragments/balises_script.html") ?>
 
         <form action="index.php" method="GET">
         <ul>

@@ -78,6 +78,7 @@ if ($strCodeOperation == "afficher") {
 
 if ($strCodeOperation == "nouveau") {
     $arrItem["id_item"] = 0;
+    $arrItem["est_complete"] = 0;
     $arrItem["item"] = "";
     $arrItem["jour"] = "";
     $arrItem["mois"] = "";
@@ -172,10 +173,10 @@ if ($strCodeErreur !== "00000") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modifications</title>
+    <?php include($niveau . "inc/fragments/navigation.html") ?>
 </head>
 
 <body>
-    <?php include($niveau . "inc/fragments/navigation.html") ?>
     <div class="nom_liste">
         <h2><?= $arrListe['nom_liste'] ?></h2>
     </div>
