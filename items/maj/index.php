@@ -302,6 +302,7 @@ if ($strCodeErreur !== "00000") {
             </form>
         <?php } ?>
     </main>
+    <?php include($niveau . "inc/fragments/pied.html") ?>
 </body>
 
 </html>

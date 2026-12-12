@@ -262,6 +262,7 @@ $pdosResultat->closeCursor();
             ?>
         </ul>
     </main>
+    <?php include($niveau . "inc/fragments/pied.html") ?>
 </body>
 
 </html>

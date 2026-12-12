@@ -388,6 +388,12 @@ dialog[open] {
     border-radius: 0.5rem;
 }
 
+/*** PIED DE PAGE ***/
+footer {
+    display: flex;
+    justify-content: center;
+}
+
 /*** MEDIA QUERIES ***/
 @media (width > 56.125rem) {
     .body {

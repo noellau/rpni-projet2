@@ -34,6 +34,7 @@ $pdosResultat->closecursor();
             <?php } ?>
         </ul>
     </form>
+    <?php include($niveau . "inc/fragments/pied.html") ?>
 </body>
 
 </html>
