@@ -4,7 +4,7 @@ $niveau = "../../";
 include($niveau . "inc/config.inc.php");
 
 $strFichierTexte = file_get_contents($niveau . 'assets/js/objJSONMessages.json');
-$jsonMessagesErreur = json_decode($strFichierTexte);
+$objJSONMessages = json_decode($strFichierTexte);
 
 $strCodeErreur = "00000";
 $strMessage = "";
@@ -13,7 +13,7 @@ $strEnteteH1 = "";
 
 $arrChampsErreur = array();
 $arrMessagesErreur = array();
-$arrMessagesErreur["nom"] = "";
+$arrMessagesErreur["item"] = "";
 $arrMessagesErreur["echeance"] = "";
 
 $arrMois = array('Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre');
@@ -107,16 +107,19 @@ if ($strCodeOperation == "modifier" || $strCodeOperation == "ajouter" || $strCod
 
         if ($blnValidationDate == true) {
             $strDate = $intAnnee . "-" . $intMois . "-" . $intJour;
-        }
+        } elseif ($blnValidationDate == false) {
+        $strCodeErreur = -1;
+        $arrMessagesErreur["echeance"] = $objJSONMessages->{"echeance"}->{"erreurs"}->{"motif"};
+    }
     }
 
     if (preg_match('/^[a-zA-Zà-ÿ0-9 \'\-#]{1,55}$/', $arrItem["item"]) == false) {
         $strCodeErreur = -1;
-        array_push($arrChampsErreur, "item");
+        $arrMessagesErreur["item"] = $objJSONMessages->{"echeance"}->{"erreurs"}->{"motif"};
     }
     if ($arrItem["item"] == "") {
         $strCodeErreur = -1;
-        array_push($arrChampsErreur, "item");
+        $arrMessagesErreur["item"] = $objJSONMessages->{"echeance"}->{"erreurs"}->{"vide"};
     }
 
     if ($strCodeOperation == "modifier" && $strCodeErreur == "00000") {
@@ -147,16 +150,13 @@ if ($strCodeOperation == "modifier" || $strCodeOperation == "ajouter" || $strCod
         $pdosResultat->execute();
 
         $strCodeErreur = $pdosResultat->errorCode();
-    } elseif ($blnValidationDate == false) {
-        $strCodeErreur = -1;
-        array_push($arrChampsErreur, "echeance");
-    }
+    } 
 }
 
 if ($strCodeErreur !== "00000") {
     for ($intCpt = 0; $intCpt < count($arrChampsErreur); $intCpt++) {
         $champ = $arrChampsErreur[$intCpt];
-        $arrMessagesErreur[$champ] = $jsonMessagesErreur->{$champ};
+        $arrMessagesErreur[$champ] = $objJSONMessages->{$champ};
     }
 } else {
     if ($strCodeOperation != "afficher" && $strCodeOperation != "nouveau") {
@@ -208,7 +208,7 @@ if ($strCodeErreur !== "00000") {
                     <label for="item" class="champ-nom__libelle libelle">Nom de l'item </label>
                     <input type="text" name="item" id="item" value="<?= $arrItem['item'] ?>" class="champ__saisie">
                 </div>
-                <span class="formulaire__erreur"><?= $arrMessagesErreur["nom"] ?></span>
+                <span class="formulaire__erreur"><?= $arrMessagesErreur["item"] ?></span>
                 <details class="formulaire__echeance">
                     <summary class="echeance__btn-ajouter btn-primaire">Ajouter une date d'échéance</summary>
                     <button type="button" class="echeance__btn-supprimer btn-tertiaire">Supprimer</button>
@@ -250,9 +250,9 @@ if ($strCodeErreur !== "00000") {
                                 <?php } ?>
                             </select>
                         </div>
-                        <span class="formulaire__erreur"><?= $arrMessagesErreur["echeance"] ?></span>
                     </fieldset>
                 </details>
+                <span class="formulaire__erreur"><?= $arrMessagesErreur["echeance"] ?></span>
                 <?php if ($strCodeOperation == "afficher") { ?>
                     <dialog class="item__modal" id="modal">
                         <h2 class="modal__titre">
@@ -292,7 +292,7 @@ if ($strCodeErreur !== "00000") {
                         </div>
                     </div>
                 <?php } ?>
-                <?php if ($strCodeOperation == "nouveau") { ?>
+                <?php if ($strCodeOperation == "nouveau" || $strCodeOperation == "ajouter") { ?>
                 <div class="formulaire__section-btns">
                     <a href="<?= $niveau ?>items/index.php?id_liste=<?= $id_liste ?>"
                     class="formulaire__btn-annuler btn-tertiaire">Annuler</a>

@@ -342,12 +342,15 @@ dialog[open] {
 }
 
 /** Formulaire **/
-/* Echeance */
-.champ__saisie {
-    height: 2rem;
-    border: 0.125rem solid var(--noir);
-    border-radius: 0.5rem;
+.formulaire__section-btns{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
+.formulaire__erreur{
+    color: var(--rouge);
+}
+/* Echeance */
 .formulaire__champ-nom {
     display: flex;
     flex-direction: column;
@@ -379,10 +382,10 @@ dialog[open] {
         }
     }
 }
-.formulaire__section-btns{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.champ__saisie {
+    height: 2rem;
+    border: 0.125rem solid var(--noir);
+    border-radius: 0.5rem;
 }
 
 /*** MEDIA QUERIES ***/
