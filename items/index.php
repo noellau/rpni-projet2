@@ -252,7 +252,7 @@ $pdosResultat->closeCursor();
                                 <input type="hidden" name="id_liste" value="<?= $id_liste ?>">
                                 <input type="hidden" name="id_item" value="<?= $arrItem[$intCpt]['id_item'] ?>">
                                 <input type="submit" name="btn_supprimer" value="Supprimer"
-                                    class="section-btn__btn-supprimer">
+                                    class="section-btn__btn-supprimer btn-supprimer">
                             </div>
                         </dialog>
                     </form>

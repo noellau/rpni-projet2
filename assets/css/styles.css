@@ -3,6 +3,10 @@
 /***** TABLE DES MATIERES *****/
 /*
     BOUTONS
+        Primaire
+        Secondaire
+        Tertiare
+
     ENTETE
         Barre de recherche
 
@@ -10,6 +14,8 @@
         Retroaction
         Item
             Modal
+        
+        Formulaire
 
     PIED DE PAGE
 
@@ -27,12 +33,15 @@
     border-radius: 0.5rem;
     padding: 0.75rem 1rem;
     transition: 200ms ease-out;
-}
-.btn-primaire:hover {
-    background-color: var(--blanc);
-    color: var(--noir);
-    transition: 200ms ease-in;
-    cursor: pointer;
+    font-family: "Lexend";
+    font-size: 1rem;
+
+    &:hover {
+        background-color: var(--blanc);
+        color: var(--noir);
+        transition: 200ms ease-in;
+        cursor: pointer;
+    }
 }
 
 /** Secondaire **/
@@ -46,11 +55,42 @@
     background-color: var(--blanc);
     font-family: "Lexend";
     font-size: 1rem;
+
+    &:hover {
+        background-color: var(--noir);
+        color: var(--blanc);
+        transition: 200ms ease-in;
+        cursor: pointer;
+    }
 }
-.btn-secondaire:hover {
-    background-color: var(--noir);
+
+/** Tertiare **/
+.btn-tertiaire {
+    font-size: 1.125rem;
+    font-weight: 600;
+    border: none;
+    border-bottom: 0.125rem solid var(--noir);
+    background-color: inherit;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: none;
+    color: inherit;
+
+    &:hover {
+        border-width: 0.3125rem;
+    }
+}
+
+/** Supprimer **/
+.btn-supprimer {
     color: var(--blanc);
-    transition: 200ms ease-in;
+    border: 0.125rem solid var(--rouge);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    transition: 200ms ease-out;
+    background-color: var(--rouge);
+    font-family: "Lexend";
+    font-size: 1rem;
     cursor: pointer;
 }
 
@@ -80,10 +120,11 @@
                 align-items: center;
                 border-bottom: 0.125rem solid var(--blanc);
                 transition: 200ms ease-out;
-            }
-            .boutons__compte:hover {
-                border-bottom: 0.125rem solid var(--noir);
-                transition: 200ms ease-in;
+
+                &:hover {
+                    border-bottom: 0.125rem solid var(--noir);
+                    transition: 200ms ease-in;
+                }
             }
         }
     }
@@ -95,10 +136,11 @@
         border-bottom: 0.125rem solid var(--blanc);
         width: 4.0625rem;
         transition: 200ms ease-out;
-    }
-    .nav__lien:hover {
-        border-bottom: 0.125rem solid var(--noir);
-        transition: 200ms ease-in;
+
+        &:hover {
+            border-bottom: 0.125rem solid var(--noir);
+            transition: 200ms ease-in;
+        }
     }
 
     /* Barre de recherche */
@@ -145,13 +187,13 @@
 }
 
 /*** CONTENU PRINCIAL ***/
-body{
+body {
     margin: 0;
 }
-.contenu-principal{
+.contenu-principal {
     margin: 0 1rem;
 }
-.contenu-principal__conteneur{
+.contenu-principal__conteneur {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -159,15 +201,15 @@ body{
     margin: 2rem 0;
     gap: 1rem;
 
-    .conteneur__btn-ajouter{
+    .conteneur__btn-ajouter {
         padding: 0.75rem 4rem;
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
     }
-    
+
     /* Retroaction */
-    .conteneur__notification{
+    .conteneur__notification {
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
@@ -176,8 +218,8 @@ body{
         padding: 0 1rem;
         background-color: var(--vert-pale);
         box-shadow: 0 0 0.2rem 0 var(--vert);
-        
-        .notification__svg{
+
+        .notification__svg {
             fill: var(--vert);
         }
     }
@@ -270,53 +312,85 @@ body{
         text-decoration: line-through;
         color: var(--gris4);
     }
+}
+/* Modal */
+dialog[open] {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+}
+.item__modal {
+    border: 0.125rem solid var(--rouge);
+    border-radius: 1rem;
+    box-shadow: 0 0 2rem 0 var(--rouge);
+    padding: 2rem;
 
-    /* Modal */
-    dialog[open] {
-        position: fixed;
-        inset: 0;
-        margin: auto;
+    .modal__titre {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
     }
-    .item__modal {
-        border: 0.125rem solid var(--rouge);
-        border-radius: 1rem;
-        box-shadow: 0 0 2rem 0 var(--rouge);
-        padding: 2rem;
+    .modal__section-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+.item__modal::backdrop {
+    background: rgba(69, 69, 69, 0.4);
+}
 
-        .modal__titre{
+/** Formulaire **/
+/* Echeance */
+.champ__saisie {
+    height: 2rem;
+    border: 0.125rem solid var(--noir);
+    border-radius: 0.5rem;
+}
+.formulaire__champ-nom {
+    display: flex;
+    flex-direction: column;
+    max-width: 50%;
+    padding-top: 2rem;
+}
+.formulaire__echeance {
+    width: 18rem;
+    padding: 2rem 0;
+
+    .echeance__btn-ajouter {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+    }
+    .echeance__btn-supprimer {
+        margin: 0.5rem 0;
+    }
+    .echeance__conteneur {
+        border: none;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        gap: 1.75rem;
+
+        .champs__champ {
             display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin: 0;
-        }
-        .modal__section-btn{
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            .section-btn__btn-supprimer {
-                color: var(--blanc);
-                border: 0.125rem solid var(--rouge);
-                border-radius: 0.5rem;
-                padding: 0.3125rem 0.625rem;
-                transition: 200ms ease-out;
-                background-color: var(--rouge);
-                font-family: "Lexend";
-                font-size: 1rem;
-                cursor: pointer;
-            }
+            flex-direction: column;
         }
     }
-    .item__modal::backdrop {
-        background: rgba(69, 69, 69, 0.4);
-    }
+}
+.formulaire__section-btns{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 /*** MEDIA QUERIES ***/
-@media (width > 56.125rem){
+@media (width > 56.125rem) {
     .body {
         background-color: var(--gris1);
     }
-    .contenu-principal{
+    .contenu-principal {
         padding: 7.25rem;
         border-radius: 8.25rem;
         background-color: var(--blanc);
